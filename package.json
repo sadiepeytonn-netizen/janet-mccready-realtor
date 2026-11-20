@@ -1,0 +1,30 @@
+{
+  "name": "janet-mccready-realtor",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "vite",
+    "areas": "node scripts/build-areas.mjs",
+    "data": "node scripts/fetch-data.mjs",
+    "prebuild": "node scripts/build-areas.mjs && node scripts/fetch-data.mjs --if-missing || echo 'Map data download skipped; the map will show a notice until npm run data succeeds.'",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "preview": "vite preview"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource-variable/familjen-grotesk": "^5.3.0",
+    "@fontsource-variable/newsreader": "^5.3.0",
+    "framer-motion": "^14.14.0",
+    "maplibre-gl": "^6.19.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.6"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "vite": "^5.4.21"
+  },
+  "type": "module",
+  "private": true
+}
