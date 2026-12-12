@@ -1,10 +1,9 @@
 import React, { useState } from 'react'
 import { agent } from '../data/business.js'
 import Icon from './Icon.jsx'
+import { sendLead } from '../lib/sendLead.js'
 
-// Sends to Janet's inbox through FormSubmit (no server needed). The first
-// submission after launch triggers a one-time "Activate form" email.
-const ENDPOINT = `https://formsubmit.co/ajax/${agent.formEmail}`
+// Sends to Janet's inbox through the ReviewSend lead service (no activation needed).
 
 export function markLead() { try { sessionStorage.setItem('jm_lead', '1') } catch {} }
 
@@ -17,11 +16,8 @@ function useSubmit(subject, source) {
     if (data._honey) return
     setState('sending')
     try {
-      const res = await fetch(ENDPOINT, {
-        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ ...data, _subject: `${subject} (${source})`, _template: 'table', 'Sent from': window.location.href }),
-      })
-      if (!res.ok) throw new Error()
+      delete data._honey
+      await sendLead('janet-mccready-realtor', data, { subject, source })
       setState('sent'); markLead(); form.reset()
     } catch { setState('error') }
   }
